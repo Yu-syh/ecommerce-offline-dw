@@ -1,0 +1,86 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "retail",
+            "password": "******",
+            "column": [
+              "order_id",
+              "user_id",
+              "order_time",
+              "order_status",
+              "order_amount",
+              "province",
+              "update_time"
+            ],
+            "where": "update_time >= '${biz_start}' AND update_time < '${biz_end}'",
+            "connection": [
+              {
+                "table": [
+                  "orders"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://127.0.0.1:3306/retail_exam_large?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://namenode:8020",
+            "fileType": "text",
+            "path": "/warehouse/retail_dw/ods/orders_incr/dt=${dt}",
+            "fileName": "orders",
+            "fieldDelimiter": ",",
+            "compress": "none",
+            "writeMode": "append",
+            "column": [
+              {
+                "name": "order_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "user_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "order_time",
+                "type": "STRING"
+              },
+              {
+                "name": "order_status",
+                "type": "STRING"
+              },
+              {
+                "name": "order_amount",
+                "type": "STRING"
+              },
+              {
+                "name": "province",
+                "type": "STRING"
+              },
+              {
+                "name": "update_time",
+                "type": "STRING"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

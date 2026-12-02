@@ -1,0 +1,90 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "retail",
+            "password": "******",
+            "column": [
+              "item_id",
+              "order_id",
+              "product_id",
+              "quantity",
+              "unit_price",
+              "discount_amount",
+              "line_amount",
+              "update_time"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "order_items"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://127.0.0.1:3306/retail_exam_large?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://namenode:8020",
+            "fileType": "text",
+            "path": "/warehouse/retail_dw/ods/order_items/dt=${dt}",
+            "fileName": "order_items",
+            "fieldDelimiter": ",",
+            "compress": "none",
+            "writeMode": "append",
+            "column": [
+              {
+                "name": "item_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "order_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "product_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "quantity",
+                "type": "INT"
+              },
+              {
+                "name": "unit_price",
+                "type": "STRING"
+              },
+              {
+                "name": "discount_amount",
+                "type": "STRING"
+              },
+              {
+                "name": "line_amount",
+                "type": "STRING"
+              },
+              {
+                "name": "update_time",
+                "type": "STRING"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

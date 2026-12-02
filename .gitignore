@@ -1,0 +1,27 @@
+# Local verification runtime
+_local/
+_wh/
+_derby/
+_smoke*
+metastore_db/
+derby.log
+spark-warehouse/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+!docs/results/pipeline_run.log
+
+# IDE artifacts
+.screenshots/

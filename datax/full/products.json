@@ -1,0 +1,75 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "retail",
+            "password": "******",
+            "column": [
+              "product_id",
+              "product_name",
+              "category",
+              "sale_price",
+              "update_time"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "products"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://127.0.0.1:3306/retail_exam_large?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://namenode:8020",
+            "fileType": "text",
+            "path": "/warehouse/retail_dw/ods/products/dt=${dt}",
+            "fileName": "products",
+            "fieldDelimiter": ",",
+            "compress": "none",
+            "writeMode": "append",
+            "column": [
+              {
+                "name": "product_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "product_name",
+                "type": "STRING"
+              },
+              {
+                "name": "category",
+                "type": "STRING"
+              },
+              {
+                "name": "sale_price",
+                "type": "STRING"
+              },
+              {
+                "name": "update_time",
+                "type": "STRING"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

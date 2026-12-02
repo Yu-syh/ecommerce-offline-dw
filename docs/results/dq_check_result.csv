@@ -1,0 +1,41 @@
+﻿check_id,check_name,expected_value,actual_value,status,detail
+1,ODS 行数-users,3000,3000,PASS,MySQL 源表行数
+2,ODS 行数-products,120,120,PASS,MySQL 源表行数
+3,ODS 行数-orders,12000,12000,PASS,MySQL 源表行数
+4,ODS 行数-order_items,21172,21172,PASS,MySQL 源表行数
+5,ODS 行数-payments,11345,11345,PASS,MySQL 源表行数
+6,ODS 行数-refunds,1157,1157,PASS,MySQL 源表行数
+7,DWD 行数-dwd_dim_user,3000,3000,PASS,清洗去重后应等于源表
+8,DWD 行数-dwd_dim_product,120,120,PASS,清洗去重后应等于源表
+9,DWD 行数-dwd_fact_order,12000,12000,PASS,清洗去重后应等于源表
+10,DWD 行数-dwd_fact_order_item,21172,21172,PASS,清洗去重后应等于源表
+11,DWD 行数-dwd_fact_payment,11345,11345,PASS,清洗去重后应等于源表
+12,DWD 行数-dwd_fact_refund,1157,1157,PASS,清洗去重后应等于源表
+13,DWD 异常隔离行数,0,0,PASS,本次样例无脏数据
+14,主键唯一-dwd_dim_user,0,0,PASS,按主键去重后不应有重复
+15,主键唯一-dwd_dim_product,0,0,PASS,按主键去重后不应有重复
+16,主键唯一-dwd_fact_order,0,0,PASS,按主键去重后不应有重复
+17,主键唯一-dwd_fact_order_item,0,0,PASS,按主键去重后不应有重复
+18,主键唯一-dwd_fact_payment,0,0,PASS,按主键去重后不应有重复
+19,主键唯一-dwd_fact_refund,0,0,PASS,按主键去重后不应有重复
+20,订单金额与明细汇总一致,0,0,PASS,逐单校验 order_amount = sum(line_amount)
+21,成功支付金额与订单金额一致,0,0,PASS,每单最多一笔成功支付
+22,累计退款不超过订单金额,0,0,PASS,多次部分退款累计上限
+23,累计退款不超过成功支付金额,0,0,PASS,退款上限
+24,退款明细归属正确,0,0,PASS,refund.item_id 必须属于同一订单
+25,ADS 日期行数,92,92,PASS,2026-07-01 至 2026-09-30
+26,ADS 起始日期,2026-07-01,2026-07-01,PASS,
+27,ADS 结束日期,2026-09-30,2026-09-30,PASS,
+28,ADS 日期连续天数,92,92,PASS,无缺失日期
+29,ADS 支付金额勾稽,4115084.00,4115084.00,PASS,ADS 合计 = DWD 成功支付合计
+30,ADS 退款金额勾稽,118411.00,118411.00,PASS,ADS 合计 = DWD 成功退款合计
+31,DWS 支付金额勾稽,4115084.00,4115084.00,PASS,DWS 合计 = DWD 成功支付合计
+32,地区表支付金额勾稽,4115084.00,4115084.00,PASS,省份金额不做跨粒度相加
+33,品类表支付金额勾稽,4115084.00,4115084.00,PASS,品类金额取明细 line_amount
+34,省份×品类金额勾稽,4115084.00,4115084.00,PASS,避免订单金额重复分摊
+35,新支付用户数勾稽,2295,2295,PASS,每个用户只在首次支付日计一次
+36,首次支付日期正确,0,0,PASS,首次支付日期 = 历史最早成功支付日
+37,净收款金额复算,0,0,PASS,支付金额 - 退款金额
+38,老客占比复算,0,0,PASS,老客用户数 ÷ 当日支付用户数
+39,客单价复算,0,0,PASS,支付金额 ÷ 支付订单数
+40,老客占比取值范围,0,0,PASS,"应在 [0,1] 内"

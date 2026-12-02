@@ -1,0 +1,99 @@
+# 本地全链路运行日志（2026-12-02）
+# 命令: python tools/local_pipeline.py --reset
+# 环境: Windows / Python 3.8.12 / PySpark 3.1.3 / Java 1.8.0_202
+# Spark WARN 日志已省略，保留 ODS/DWD/DWS/ADS/DQ/幂等/导出 关键输出。
+
+[ODS] users            3000 rows -> _local\staging\users\users.csv
+[ODS] products          120 rows -> _local\staging\products\products.csv
+[ODS] orders          12000 rows -> _local\staging\orders\orders.csv
+[ODS] order_items     21172 rows -> _local\staging\order_items\order_items.csv
+[ODS] payments        11345 rows -> _local\staging\payments\payments.csv
+[ODS] refunds          1157 rows -> _local\staging\refunds\refunds.csv
+[ODS] users          loaded 3000 rows
+[ODS] products       loaded 120 rows
+[ODS] orders         loaded 12000 rows
+[ODS] order_items    loaded 21172 rows
+[ODS] payments       loaded 11345 rows
+[ODS] refunds        loaded 1157 rows
+========================================================================
+[DWD] dwd_dim_user             3000
+[DWD] dwd_dim_product          120
+[DWD] dwd_fact_order           12000
+[DWD] dwd_fact_order_item      21172
+[DWD] dwd_fact_payment         11345
+[DWD] dwd_fact_refund          1157
+[DWD] dwd_quarantine           0
+[DWS] dws_user_pay_daily               9993
+[DWS] dws_region_category_pay_daily    4910
+[DWS] dws_refund_daily                 90
+[ADS] ads_daily_operation_metrics      92
+[ADS] ads_region_daily                 917
+[ADS] ads_category_daily               552
+[ADS] ads_region_category_daily        4910
+[ADS] ads_user_pay_daily               9993
+[DQ] PASS ODS 行数-users                                 expected=3000           actual=3000           MySQL 源表行数
+[DQ] PASS ODS 行数-products                              expected=120            actual=120            MySQL 源表行数
+[DQ] PASS ODS 行数-orders                                expected=12000          actual=12000          MySQL 源表行数
+[DQ] PASS ODS 行数-order_items                           expected=21172          actual=21172          MySQL 源表行数
+[DQ] PASS ODS 行数-payments                              expected=11345          actual=11345          MySQL 源表行数
+[DQ] PASS ODS 行数-refunds                               expected=1157           actual=1157           MySQL 源表行数
+[DQ] PASS DWD 行数-dwd_dim_user                          expected=3000           actual=3000           清洗去重后应等于源表
+[DQ] PASS DWD 行数-dwd_dim_product                       expected=120            actual=120            清洗去重后应等于源表
+[DQ] PASS DWD 行数-dwd_fact_order                        expected=12000          actual=12000          清洗去重后应等于源表
+[DQ] PASS DWD 行数-dwd_fact_order_item                   expected=21172          actual=21172          清洗去重后应等于源表
+[DQ] PASS DWD 行数-dwd_fact_payment                      expected=11345          actual=11345          清洗去重后应等于源表
+[DQ] PASS DWD 行数-dwd_fact_refund                       expected=1157           actual=1157           清洗去重后应等于源表
+[DQ] PASS DWD 异常隔离行数                                   expected=0              actual=0              本次样例无脏数据
+[DQ] PASS 主键唯一-dwd_dim_user                            expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 主键唯一-dwd_dim_product                         expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 主键唯一-dwd_fact_order                          expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 主键唯一-dwd_fact_order_item                     expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 主键唯一-dwd_fact_payment                        expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 主键唯一-dwd_fact_refund                         expected=0              actual=0              按主键去重后不应有重复
+[DQ] PASS 订单金额与明细汇总一致                                  expected=0              actual=0              逐单校验 order_amount = sum(line_amount)
+[DQ] PASS 成功支付金额与订单金额一致                                expected=0              actual=0              每单最多一笔成功支付
+[DQ] PASS 累计退款不超过订单金额                                  expected=0              actual=0              多次部分退款累计上限
+[DQ] PASS 累计退款不超过成功支付金额                                expected=0              actual=0              退款上限
+[DQ] PASS 退款明细归属正确                                     expected=0              actual=0              refund.item_id 必须属于同一订单
+[DQ] PASS ADS 日期行数                                     expected=92             actual=92             2026-07-01 至 2026-09-30
+[DQ] PASS ADS 起始日期                                     expected=2026-07-01     actual=2026-07-01     
+[DQ] PASS ADS 结束日期                                     expected=2026-09-30     actual=2026-09-30     
+[DQ] PASS ADS 日期连续天数                                   expected=92             actual=92             无缺失日期
+[DQ] PASS ADS 支付金额勾稽                                   expected=4115084.00     actual=4115084.00     ADS 合计 = DWD 成功支付合计
+[DQ] PASS ADS 退款金额勾稽                                   expected=118411.00      actual=118411.00      ADS 合计 = DWD 成功退款合计
+[DQ] PASS DWS 支付金额勾稽                                   expected=4115084.00     actual=4115084.00     DWS 合计 = DWD 成功支付合计
+[DQ] PASS 地区表支付金额勾稽                                    expected=4115084.00     actual=4115084.00     省份金额不做跨粒度相加
+[DQ] PASS 品类表支付金额勾稽                                    expected=4115084.00     actual=4115084.00     品类金额取明细 line_amount
+[DQ] PASS 省份×品类金额勾稽                                    expected=4115084.00     actual=4115084.00     避免订单金额重复分摊
+[DQ] PASS 新支付用户数勾稽                                     expected=2295           actual=2295           每个用户只在首次支付日计一次
+[DQ] PASS 首次支付日期正确                                     expected=0              actual=0              首次支付日期 = 历史最早成功支付日
+[DQ] PASS 净收款金额复算                                      expected=0              actual=0              支付金额 - 退款金额
+[DQ] PASS 老客占比复算                                       expected=0              actual=0              老客用户数 ÷ 当日支付用户数
+[DQ] PASS 客单价复算                                        expected=0              actual=0              支付金额 ÷ 支付订单数
+[DQ] PASS 老客占比取值范围                                     expected=0              actual=0              应在 [0,1] 内
+[DQ] 通过 40 / 40，失败 0
+========================================================================
+[DWD] dwd_dim_user             3000
+[DWD] dwd_dim_product          120
+[DWD] dwd_fact_order           12000
+[DWD] dwd_fact_order_item      21172
+[DWD] dwd_fact_payment         11345
+[DWD] dwd_fact_refund          1157
+[DWD] dwd_quarantine           0
+[DWS] dws_user_pay_daily               9993
+[DWS] dws_region_category_pay_daily    4910
+[DWS] dws_refund_daily                 90
+[ADS] ads_daily_operation_metrics      92
+[ADS] ads_region_daily                 917
+[ADS] ads_category_daily               552
+[ADS] ads_region_category_daily        4910
+[ADS] ads_user_pay_daily               9993
+[IDEMPOTENCY] PASS
+[EXPORT] ads_daily_operation_metrics          92 rows -> docs\results\ads_daily_operation_metrics.csv
+[EXPORT] ads_region_daily                    917 rows -> docs\results\ads_region_daily.csv
+[EXPORT] ads_category_daily                  552 rows -> docs\results\ads_category_daily.csv
+[EXPORT] ads_region_category_daily          4910 rows -> docs\results\ads_region_category_daily.csv
+[EXPORT] ads_user_pay_daily                 9993 rows -> docs\results\ads_user_pay_daily.csv
+[EXPORT] dq_check_result                      40 rows -> docs\results\dq_check_result.csv
+[SUMMARY] docs\results\run_summary.json
+

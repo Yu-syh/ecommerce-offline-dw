@@ -1,0 +1,85 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "retail",
+            "password": "******",
+            "column": [
+              "payment_id",
+              "order_id",
+              "payment_time",
+              "payment_status",
+              "payment_amount",
+              "channel",
+              "update_time"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "payments"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://127.0.0.1:3306/retail_exam_large?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://namenode:8020",
+            "fileType": "text",
+            "path": "/warehouse/retail_dw/ods/payments/dt=${dt}",
+            "fileName": "payments",
+            "fieldDelimiter": ",",
+            "compress": "none",
+            "writeMode": "append",
+            "column": [
+              {
+                "name": "payment_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "order_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "payment_time",
+                "type": "STRING"
+              },
+              {
+                "name": "payment_status",
+                "type": "STRING"
+              },
+              {
+                "name": "payment_amount",
+                "type": "STRING"
+              },
+              {
+                "name": "channel",
+                "type": "STRING"
+              },
+              {
+                "name": "update_time",
+                "type": "STRING"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

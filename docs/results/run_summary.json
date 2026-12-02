@@ -1,0 +1,43 @@
+{
+  "dt": "2026-09-30",
+  "source_rows": {
+    "users": 3000,
+    "products": 120,
+    "orders": 12000,
+    "order_items": 21172,
+    "payments": 11345,
+    "refunds": 1157
+  },
+  "dwd_counts": {
+    "dwd_dim_user": 3000,
+    "dwd_dim_product": 120,
+    "dwd_fact_order": 12000,
+    "dwd_fact_order_item": 21172,
+    "dwd_fact_payment": 11345,
+    "dwd_fact_refund": 1157,
+    "dwd_quarantine": 0
+  },
+  "dws_counts": {
+    "dws_user_pay_daily": 9993,
+    "dws_region_category_pay_daily": 4910,
+    "dws_refund_daily": 90
+  },
+  "ads_counts": {
+    "ads_daily_operation_metrics": 92,
+    "ads_region_daily": 917,
+    "ads_category_daily": 552,
+    "ads_region_category_daily": 4910,
+    "ads_user_pay_daily": 9993
+  },
+  "totals": {
+    "pay_amount": "4115084.00",
+    "refund_amount": "118411.00",
+    "net_receipt_amount": "3996673.00"
+  },
+  "dq": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0
+  },
+  "idempotent": true
+}
